@@ -21,6 +21,8 @@ npm --version
 1. Den FocusFlow-Projektordner an einen dauerhaften Ort kopieren, zum Beispiel `C:\FocusFlow`. Keine Administratorrechte und kein Systemordner sind nötig.
 2. `install.bat` doppelklicken.
 3. Das Skript prüft Node.js und npm, installiert die Abhängigkeiten aus `package-lock.json` und erstellt den Produktionsbuild.
+
+Für die Installation ist **kein Visual Studio und kein C++-Compiler** nötig. `install.bat` ruft `npm ci --ignore-scripts` auf, weil `better-sqlite3` fertige Binärdateien für Windows mitbringt, npm aber sonst `node-gyp` und damit Visual Studio verlangt.
 4. Warten, bis die Erfolgsmeldung erscheint. Bei einem Fehler bleibt das Fenster mit der Fehlermeldung offen.
 5. `start.bat` ausführen. Der Standardbrowser öffnet `http://localhost:3000`.
 
@@ -49,13 +51,13 @@ FocusFlow startet dann den lokalen Server im Hintergrund und öffnet den Browser
 Im Projektordner eine Eingabeaufforderung öffnen:
 
 ```bat
-npm ci
+npm ci --ignore-scripts
 npm run build
 set NODE_ENV=production
 npm start
 ```
 
-- `npm ci` installiert exakt die Versionen aus `package-lock.json`.
+- `npm ci --ignore-scripts` installiert exakt die Versionen aus `package-lock.json`. Der Zusatz verhindert den Compiler-Aufruf von `better-sqlite3`; die fertige Binärdatei liegt bereits im Paket.
 - `npm run build` erstellt die Oberfläche in `dist/` und den Server in `dist-server/`.
 - `set NODE_ENV=production` aktiviert den Produktionsmodus und Port 3000.
 - `npm start` startet den lokalen Server. Die App ist unter `http://localhost:3000` erreichbar.
@@ -151,19 +153,17 @@ Dann die App unter `http://localhost:3001` öffnen. `start.bat` ist auf Port 300
 
 ### Installation schlägt bei `better-sqlite3` fehl
 
-`better-sqlite3` enthält eine native Komponente. Stelle sicher, dass Node.js 24 LTS und npm verwendet werden, und führe die Installation erneut aus:
+Meldungen wie `gyp ERR! find VS` oder „You need to install the latest version of Visual Studio“ bedeuten, dass npm die Datenbank-Komponente selbst kompilieren will. Das ist nicht nötig, denn `better-sqlite3` enthält fertige Binärdateien.
 
-```bat
-npm ci
-```
-
-Bei einem beschädigten `node_modules`-Ordner:
+`install.bat` übergibt deshalb bereits `--ignore-scripts`. Wer von Hand installiert, nutzt denselben Zusatz:
 
 ```bat
 rmdir /s /q node_modules
-npm ci
+npm ci --ignore-scripts
 npm run build
 ```
+
+Zusätzlich prüft `install.bat` nach der Installation, ob die Datenbank-Komponente lädt. Schlägt diese Prüfung fehl, Node.js 24 LTS neu installieren und `install.bat` erneut ausführen.
 
 ### Die Seite lädt, aber Daten fehlen
 

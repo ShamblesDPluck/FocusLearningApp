@@ -2,6 +2,14 @@
 
 Alle wichtigen Änderungen werden hier festgehalten.
 
+## [0.1.1] – 2026-12-22
+
+### Behoben
+
+- `install.bat` bricht unter Windows nicht mehr mit „You need to install the latest version of Visual Studio“ ab. Die Installation nutzt `npm ci --ignore-scripts`, weil `better-sqlite3` bereits fertige Windows-Binärdateien enthält.
+- `install.bat` prüft nach der Installation, ob die Datenbank-Komponente lädt, und zeigt sonst eine klare Meldung.
+- Installation und Fehlerbehebung sind in `INSTALLATION.md` entsprechend beschrieben.
+
 ## [0.1.0] – 2026-12-21
 
 Erste vollständige lokale Version.

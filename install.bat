@@ -30,8 +30,13 @@ if not exist "package.json" goto :no_project
 if not exist "package-lock.json" goto :no_lock
 
 echo [1/3] Abhängigkeiten installieren ...
-call npm ci
+rem better-sqlite3 enthält fertige Binärdateien für Windows. npm ruft trotzdem
+rem node-gyp auf und verlangt dann Visual Studio. --ignore-scripts verhindert das.
+call npm ci --ignore-scripts
 if errorlevel 1 goto :install_failed
+
+node -e "const D=require('better-sqlite3'); new D(':memory:').close()" >nul 2>&1
+if errorlevel 1 goto :sqlite_failed
 
 echo.
 echo [2/3] Anwendung bauen ...
@@ -94,6 +99,13 @@ goto :failed
 echo.
 echo FEHLER: npm ci ist fehlgeschlagen.
 echo Prüfe deine Internetverbindung und die Node.js-Version.
+goto :failed
+
+:sqlite_failed
+echo.
+echo FEHLER: Die Datenbank-Komponente better-sqlite3 lädt nicht.
+echo Lösche den Ordner node_modules und führe install.bat erneut aus.
+echo Bleibt der Fehler, installiere Node.js 24 LTS neu von https://nodejs.org.
 goto :failed
 
 :build_failed

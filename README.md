@@ -33,7 +33,7 @@ Voraussetzung ist **Node.js 24 LTS** mit npm. Weitere Schritte und die manuelle 
 ### Manuell starten
 
 ```bat
-npm ci
+npm ci --ignore-scripts
 npm run build
 set NODE_ENV=production
 npm start
