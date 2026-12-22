@@ -1,0 +1,107 @@
+/* Dezente Umgebungsanimationen für das virtuelle Lernzimmer. */
+
+@keyframes roomDust {
+  0% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.65;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(18px, -46px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.room-dust {
+  animation: roomDust 9s linear infinite;
+}
+
+@keyframes roomSway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+.room-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 96%;
+  animation: roomSway 6.5s ease-in-out infinite;
+}
+
+@keyframes roomGlow {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+
+.room-glow {
+  animation: roomGlow 4.8s ease-in-out infinite;
+}
+
+@keyframes roomRain {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+}
+
+.room-rain {
+  animation: roomRain 1.15s linear infinite;
+}
+
+@keyframes roomTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.room-twinkle {
+  animation: roomTwinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes roomFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.room-float {
+  animation: roomFloat 5.5s ease-in-out infinite;
+}
+
+[data-reduced-motion='true'] .room-scene .room-dust,
+[data-reduced-motion='true'] .room-scene .room-sway,
+[data-reduced-motion='true'] .room-scene .room-glow,
+[data-reduced-motion='true'] .room-scene .room-rain,
+[data-reduced-motion='true'] .room-scene .room-twinkle,
+[data-reduced-motion='true'] .room-scene .room-float {
+  animation: none !important;
+}

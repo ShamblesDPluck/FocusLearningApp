@@ -1,0 +1,204 @@
+/* Fokus-Seite: Szenen-Animationen und dunkle Glas-Oberflächen. */
+
+.env-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at 52% 42%, rgba(0, 0, 0, 0.9), transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse at 52% 42%, rgba(0, 0, 0, 0.9), transparent 76%);
+}
+
+@keyframes env-rain-fall {
+  from { transform: translate3d(0, -20vh, 0) rotate(11deg); }
+  to { transform: translate3d(-12vw, 125vh, 0) rotate(11deg); }
+}
+.env-rain-line {
+  position: absolute;
+  top: -20vh;
+  width: 1px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, transparent, rgba(196, 224, 255, 0.7));
+  animation: env-rain-fall linear infinite;
+  will-change: transform;
+}
+
+@keyframes env-mote-float {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  18% { opacity: 0.65; }
+  80% { opacity: 0.4; }
+  100% { transform: translate3d(34px, -96px, 0); opacity: 0; }
+}
+.env-mote {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 222, 164, 0.68);
+  box-shadow: 0 0 8px rgba(255, 210, 140, 0.5);
+  animation: env-mote-float ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes env-petal-fall {
+  0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.85; }
+  50% { transform: translate3d(calc(var(--petal-drift, 30px) * 0.5), 48vh, 0) rotate(170deg); }
+  88% { opacity: 0.7; }
+  100% { transform: translate3d(var(--petal-drift, 30px), 108vh, 0) rotate(340deg); opacity: 0; }
+}
+.env-petal {
+  position: absolute;
+  top: 0;
+  border-radius: 65% 35% 65% 35%;
+  background: rgba(248, 180, 202, 0.8);
+  animation: env-petal-fall linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes env-twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.95; }
+}
+.env-twinkle {
+  animation: env-twinkle ease-in-out infinite;
+}
+
+@keyframes env-float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.env-float {
+  animation: env-float-soft 9s ease-in-out infinite;
+}
+
+@keyframes env-cloud-drift {
+  0%, 100% { transform: translateX(-18px); opacity: 0.85; }
+  50% { transform: translateX(22px); opacity: 1; }
+}
+.env-cloud {
+  animation: env-cloud-drift 22s ease-in-out infinite;
+}
+
+@keyframes env-smoke-rise {
+  0% { transform: translate(0, 0) scale(0.7); opacity: 0.25; }
+  100% { transform: translate(16px, -70px) scale(1.7); opacity: 0; }
+}
+.env-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: env-smoke-rise 5.5s ease-out infinite;
+}
+.env-delay-1 { animation-delay: 2.4s; }
+
+.env-bokeh {
+  animation: env-float-soft 12s ease-in-out infinite;
+}
+
+/* Animationen aus, wenn der Nutzer sie deaktiviert oder reduzierte Bewegung aktiv ist. */
+.env-static *,
+.env-static {
+  animation: none !important;
+}
+
+/* Dunkle Glasflächen innerhalb der Fokus-Bühne */
+.focus-glass {
+  background: rgba(9, 12, 19, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.focus-glass-soft {
+  background: rgba(9, 12, 19, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@layer components {
+  .focus-field {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(7, 10, 17, 0.55);
+    color: #f8fafc;
+    padding: 0 0.75rem;
+    height: 2.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  textarea.focus-field {
+    height: auto;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+  .focus-field::placeholder {
+    color: rgba(226, 232, 240, 0.38);
+  }
+  .focus-field:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .focus-field:focus {
+    border-color: rgba(165, 180, 252, 0.7);
+    background: rgba(7, 10, 17, 0.8);
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+  }
+  .focus-field:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  select.focus-field {
+    appearance: none;
+    padding-right: 2rem;
+    cursor: pointer;
+  }
+  select.focus-field option {
+    background: #111522;
+    color: #e2e8f0;
+  }
+
+  .focus-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    color: rgba(248, 250, 252, 0.86);
+    white-space: nowrap;
+  }
+}
+
+.focus-timer-digits {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.045em;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+}
+
+.focus-breathing-ring {
+  animation: focus-breathe 7s ease-in-out infinite;
+}
+@keyframes focus-breathe {
+  0%, 100% { opacity: 0.5; transform: scale(0.985); }
+  50% { opacity: 0.86; transform: scale(1.015); }
+}
+.focus-paused-ring {
+  animation: none;
+}
+
+/* Mini-Timer im Document-Picture-in-Picture-Fenster */
+.pip-window-body {
+  margin: 0;
+  background: var(--bg, #0b0d12);
+  color: var(--text, #f8fafc);
+  font-family: var(--font-sans, "Segoe UI", system-ui, sans-serif);
+  overflow: hidden;
+}
+
+.focus-no-scroll {
+  overflow: hidden !important;
+}
