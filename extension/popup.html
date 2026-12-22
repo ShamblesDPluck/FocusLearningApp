@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow Fokus-Schutz</title>
+    <link rel="stylesheet" href="extension.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body class="popup-body">
+    <header class="popup-head">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#818CF8" />
+          <path d="M9.5 23.5V8.5H22V11.7H13.2V14.9H20.2V18H13.2V23.5H9.5Z" fill="#0B0D12" />
+          <circle cx="23.3" cy="21.9" r="2.1" fill="#0B0D12" opacity=".72" />
+        </svg>
+        <div>
+          <strong>FocusFlow</strong>
+          <span>Fokus-Schutz</span>
+        </div>
+      </div>
+      <span id="statusDot" class="status-dot"></span>
+    </header>
+
+    <main class="popup-main">
+      <section class="timer-panel">
+        <p id="statusLabel" class="eyebrow">Status wird geladen …</p>
+        <p id="timerValue" class="timer-value">--:--</p>
+        <p id="timerDetail" class="muted small">Noch keine Verbindung zum lokalen Server.</p>
+        <div class="progress"><span id="progressBar"></span></div>
+      </section>
+      <p id="syncError" class="error-text" hidden></p>
+      <div class="popup-actions">
+        <button id="syncButton" class="ghost">Jetzt synchronisieren</button>
+        <button id="focusButton" class="primary">Fokus-Timer öffnen</button>
+        <button id="optionsButton" class="ghost">Einstellungen</button>
+      </div>
+    </main>
+    <footer class="popup-foot">
+      <span>Blockiert nur Webseiten · keine Telemetrie</span>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

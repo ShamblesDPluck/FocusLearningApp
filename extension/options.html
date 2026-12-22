@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow Fokus-Schutz – Einstellungen</title>
+    <link rel="stylesheet" href="extension.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#818CF8" />
+            <path d="M9.5 23.5V8.5H22V11.7H13.2V14.9H20.2V18H13.2V23.5H9.5Z" fill="#0B0D12" />
+            <circle cx="23.3" cy="21.9" r="2.1" fill="#0B0D12" opacity=".72" />
+          </svg>
+          <div>
+            <h1>FocusFlow Fokus-Schutz</h1>
+            <p>Blockiert Ablenkungen, solange du fokussiert lernst. Alles bleibt lokal.</p>
+          </div>
+        </div>
+        <span id="connectionPill" class="pill">Nicht synchronisiert</span>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="layout">
+        <div class="main-col">
+          <section class="card">
+            <h2>Verbindung zu FocusFlow</h2>
+            <p class="card-sub">Die Erweiterung fragt ausschließlich deinen lokalen FocusFlow-Server ab. Es werden keine Daten an das Internet gesendet.</p>
+            <div class="grid-2">
+              <div class="field">
+                <label for="apiUrl">Lokale Adresse</label>
+                <input id="apiUrl" class="mono" type="url" placeholder="http://localhost:3000" spellcheck="false" />
+              </div>
+              <div class="field">
+                <label for="token">Erweiterungs-Token</label>
+                <div class="row" style="flex-wrap: nowrap">
+                  <input id="token" class="mono" type="text" placeholder="Token aus FocusFlow" spellcheck="false" autocomplete="off" />
+                  <button id="fetchToken" type="button" title="Token automatisch vom lokalen Server holen">Abrufen</button>
+                </div>
+              </div>
+            </div>
+            <div class="check-row" style="margin-top: 4px">
+              <input id="enabled" type="checkbox" />
+              <label for="enabled">Fokus-Schutz aktivieren (Webseiten während Fokussitzungen blockieren)</label>
+            </div>
+            <small class="hint">Den Token findest du auch in FocusFlow unter Einstellungen → Fokusregeln → Browser-Erweiterung. Der Server muss auf <span class="mono">http://localhost:3000</span> laufen.</small>
+          </section>
+
+          <section class="card">
+            <div class="row between">
+              <div>
+                <h2>Sperrprofile</h2>
+                <p class="card-sub" style="margin-bottom: 0">Lege fest, welche Webseiten während des Fokus blockiert und welche ausdrücklich erlaubt sind.</p>
+              </div>
+              <button id="addProfile" type="button">+ Profil</button>
+            </div>
+            <div class="profile-bar">
+              <label for="activeProfile" style="margin: 0; white-space: nowrap">Aktives Profil</label>
+              <select id="activeProfile"></select>
+            </div>
+            <div id="profileTabs" class="profile-tabs" role="tablist" aria-label="Profile"></div>
+            <div class="field">
+              <label for="profileName">Name des Profils</label>
+              <input id="profileName" type="text" maxlength="60" />
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="blocklist">Blockierliste (eine Domain oder URL pro Zeile)</label>
+                <textarea id="blocklist" class="mono" rows="8" spellcheck="false" placeholder="youtube.com&#10;instagram.com&#10;reddit.com/r/all"></textarea>
+              </div>
+              <div class="field">
+                <label for="allowlist">Erlaubnisliste (wird nicht blockiert)</label>
+                <textarea id="allowlist" class="mono" rows="8" spellcheck="false" placeholder="youtube.com/feed/subscriptions"></textarea>
+              </div>
+              <div class="field">
+                <label for="exceptions">Ausnahmen für bestimmte URLs</label>
+                <textarea id="exceptions" class="mono" rows="8" spellcheck="false" placeholder="docs.google.com&#10;wikipedia.org"></textarea>
+              </div>
+            </div>
+            <div class="notice">
+              <strong>So funktioniert es:</strong> Blockierliste-Einträge wie <span class="mono">youtube.com</span> sperren die ganze Domain. Einträge mit Pfad wie <span class="mono">youtube.com/feed/subscriptions</span> sind gezielter. Erlaubnisliste und Ausnahmen haben immer Vorrang vor der Blockierliste. Während einer Pause im Pomodoro-Timer wird nicht blockiert.
+            </div>
+            <div class="row" style="margin-top: 14px">
+              <button id="deleteProfile" type="button" class="danger">Profil löschen</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Zeitlich begrenzte Sperren</h2>
+            <p class="card-sub">Diese Sperren gelten unabhängig vom Fokus-Timer, bis die gewählte Zeit abgelaufen ist.</p>
+            <div id="tempList" class="temp-list"></div>
+            <div class="row temp-add">
+              <input id="tempPattern" class="mono" type="text" placeholder="z. B. tiktok.com" aria-label="Domain für zeitlich begrenzte Sperre" />
+              <input id="tempMinutes" type="number" min="1" max="480" value="30" aria-label="Dauer in Minuten" style="max-width: 110px" />
+              <span class="muted-inline">Minuten</span>
+              <button id="addTemp" type="button">Hinzufügen</button>
+            </div>
+            <small class="hint">Nach dem Hinzufügen oder Entfernen unten auf „Speichern &amp; synchronisieren“ klicken.</small>
+          </section>
+
+          <div class="save-bar">
+            <button id="saveButton" type="button" class="primary">Speichern &amp; synchronisieren</button>
+            <button id="syncButton" type="button">Nur synchronisieren</button>
+            <span id="saveMessage" class="save-message" role="status"></span>
+          </div>
+        </div>
+
+        <aside class="side-col">
+          <section class="card">
+            <h2>Aktueller Status</h2>
+            <p class="card-sub">Zuletzt vom lokalen Server gemeldet.</p>
+            <div id="statusBox" class="status-box">
+              <p class="muted-inline">Noch nicht synchronisiert.</p>
+            </div>
+            <button id="refreshStatus" type="button" style="margin-top: 12px; width: 100%">Status aktualisieren</button>
+          </section>
+
+          <section class="card">
+            <div class="row between">
+              <div>
+                <h2>Blockierstatistik</h2>
+                <p class="card-sub" style="margin-bottom: 0">Blockierte Aufrufe auf diesem PC.</p>
+              </div>
+              <button id="refreshStats" type="button">Aktualisieren</button>
+            </div>
+            <div id="statsBox" class="stats-box"><p class="muted-inline">Noch keine Daten.</p></div>
+          </section>
+
+          <section class="card">
+            <h2>Installation &amp; Hilfe</h2>
+            <ol class="help-list">
+              <li>FocusFlow starten (<span class="mono">start.bat</span>) und in den Einstellungen unter <em>Fokusregeln</em> das Token kopieren.</li>
+              <li>In Chrome oder Edge <span class="mono">chrome://extensions</span> bzw. <span class="mono">edge://extensions</span> öffnen.</li>
+              <li>Den <strong>Entwicklermodus</strong> einschalten und <strong>Entpackte Erweiterung laden</strong> wählen.</li>
+              <li>Den Ordner <span class="mono">extension</span> aus dem FocusFlow-Projektordner auswählen.</li>
+              <li>Hier Token einfügen (oder „Abrufen“ klicken) und speichern.</li>
+            </ol>
+            <div class="notice" style="margin-top: 12px">
+              Die Erweiterung blockiert ausschließlich Webseiten in Chrome und Edge. Andere Windows-Programme werden nicht beeinflusst. FocusFlow funktioniert auch vollständig ohne Erweiterung.
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "FocusFlow Fokus-Schutz",
+  "version": "1.0.0",
+  "description": "Blockiert ausgewählte Webseiten während deiner FocusFlow-Fokussitzungen. Lokal, ohne Cloud und ohne Tracking.",
+  "permissions": ["storage", "alarms", "declarativeNetRequest", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "FocusFlow Fokus-Schutz",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["block.html", "block.js", "block.css", "extension.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
