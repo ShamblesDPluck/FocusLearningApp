@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fokuszeit – Seite blockiert</title>
+    <link rel="stylesheet" href="extension.css" />
+    <link rel="stylesheet" href="block.css" />
+  </head>
+  <body class="block-body">
+    <div class="glow" aria-hidden="true"></div>
+    <main class="block-wrap">
+      <div class="block-card">
+        <div class="block-brand">
+          <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#818CF8" />
+            <path d="M9.5 23.5V8.5H22V11.7H13.2V14.9H20.2V18H13.2V23.5H9.5Z" fill="#0B0D12" />
+            <circle cx="23.3" cy="21.9" r="2.1" fill="#0B0D12" opacity=".72" />
+          </svg>
+          <div>
+            <strong>FocusFlow</strong>
+            <span>Fokus-Schutz</span>
+          </div>
+        </div>
+
+        <div class="block-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M5.7 5.7l12.6 12.6" />
+          </svg>
+        </div>
+
+        <p class="eyebrow">Fokuszeit läuft</p>
+        <h1>Diese Seite ist während deiner Fokuszeit blockiert.</h1>
+        <p id="siteLine" class="site-line" hidden></p>
+        <p id="leadText" class="lead">Du hast dich für eine ungestörte Lerneinheit entschieden. Kehre zu deinem Lernziel zurück – die Seite wartet nicht auf dich.</p>
+
+        <section class="timer-card" aria-live="polite">
+          <div class="timer-head">
+            <span id="phaseLabel" class="phase-pill">Wird geladen …</span>
+            <span id="phaseDetail" class="muted-inline"></span>
+          </div>
+          <p id="timeValue" class="block-time">--:--</p>
+          <p id="goalLine" class="goal-line"></p>
+          <div class="block-progress"><span id="blockProgress"></span></div>
+        </section>
+
+        <p id="stateNote" class="state-note" hidden></p>
+
+        <div class="block-actions">
+          <button id="focusButton" type="button" class="primary">Zurück zum Fokus-Timer</button>
+          <button id="endButton" type="button" class="ghost">Sitzung bewusst beenden</button>
+        </div>
+
+        <div id="endConfirm" class="end-confirm" hidden>
+          <p><strong>Sitzung wirklich beenden?</strong> Die Blockierung wird sofort aufgehoben. Deine bisherige Lernzeit wird als abgeschlossene Sitzung gespeichert.</p>
+          <div class="row">
+            <button id="confirmEndButton" type="button" class="danger">Ja, Sitzung beenden</button>
+            <button id="cancelEndButton" type="button" class="ghost">Weiter fokussiert bleiben</button>
+          </div>
+        </div>
+
+        <div id="endedBox" class="ended-box" hidden>
+          <p><strong>Blockierung aufgehoben.</strong> Deine Sitzung wurde beendet.</p>
+          <button id="returnButton" type="button" class="primary">Seite erneut öffnen</button>
+        </div>
+
+        <footer class="block-foot">
+          <span>Lokal auf diesem PC · keine Cloud · keine Telemetrie</span>
+        </footer>
+      </div>
+    </main>
+    <script src="block.js"></script>
+  </body>
+</html>
