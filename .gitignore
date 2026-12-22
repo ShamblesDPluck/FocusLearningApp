@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-server/
+dist-extension/
+coverage/
+playwright-report/
+test-results/
+.vite/
+data/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.env
+.playwright/
+backup/
